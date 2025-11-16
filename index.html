@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Slowest Fashion — a capsule ecommerce experience for the FW25 heirloom wardrobe release."
+      content="Slowest Fashion · A one-of-one wearable art experiment inspired by the Figma reference."
     />
-    <title>Slowest Fashion · FW25 Capsule</title>
+    <title>slowest fashion</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Space+Grotesk:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -19,348 +19,81 @@
   <body>
     <div class="grain"></div>
     <header class="site-header" data-header>
-      <a class="logo" href="#hero">
-        <span>Slowest</span>
-        <span>Fashion</span>
-      </a>
-      <nav class="site-nav" data-nav>
-        <a href="#capsule">Capsule</a>
-        <a href="#lookbook">Lookbook</a>
-        <a href="#atelier">Atelier</a>
-        <a href="#journal">Journal</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="header-actions">
-        <button class="link-button" type="button">Visit Salon</button>
-        <button class="bag-button" type="button">
-          Bag <span data-cart-counter>0</span>
-        </button>
-      </div>
-      <button
-        class="nav-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-label="Toggle menu"
-        data-nav-toggle
-      >
-        <span></span>
-        <span></span>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-drawer" data-menu-toggle>
+        <span class="sr-only">Toggle menu</span>
+        <span class="plus-line plus-line--h"></span>
+        <span class="plus-line plus-line--v"></span>
       </button>
+      <p class="wordmark">slowest fashion</p>
+      <div class="edition-pill">vol. 01 · nov 2025</div>
     </header>
 
-    <main>
-      <section class="hero" id="hero">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">FW25 · Capsule Nº008</p>
-            <h1>Slow down. Dress forever.</h1>
-            <p class="lede">
-              The heirloom itinerary wardrobe arrives as a paced release — hand
-              finished garments built alongside Italian ateliers and a waitlist
-              capped at 150 devoted collectors.
-            </p>
-            <div class="hero-ctas">
-              <button class="btn primary" type="button">Shop the drop</button>
-              <button class="btn ghost" type="button">
-                Watch atelier film
-              </button>
-            </div>
-            <dl class="hero-stats">
-              <div>
-                <dt>14</dt>
-                <dd>Master tailors</dd>
-              </div>
-              <div>
-                <dt>6</dt>
-                <dd>Week fittings</dd>
-              </div>
-              <div>
-                <dt>150</dt>
-                <dd>Lookbook slots</dd>
-              </div>
-            </dl>
-          </div>
-          <div class="hero-media">
-            <figure class="hero-card hero-card--primary">
-              <img
-                src="assets/hero-primary.svg"
-                alt="Sculptural double-faced coat illustration"
-              />
-              <figcaption>
-                Atelier Serie III · Edition of 50 in travertine cashmere
-              </figcaption>
-            </figure>
-            <figure class="hero-card hero-card--secondary">
-              <img
-                src="assets/hero-detail.svg"
-                alt="Minimal tailoring detail"
-              />
-              <figcaption>
-                Weightless interior construction, blind stitched in Calabria
-              </figcaption>
-            </figure>
-            <div class="hero-ticket">
-              <p>Next fitting window</p>
-              <strong>Nov 28 → Dec 02</strong>
-              <span>SoHo listening salon</span>
-            </div>
-          </div>
+    <nav class="menu-drawer" id="menu-drawer" data-drawer>
+      <p class="drawer-label">navigation</p>
+      <a href="#gallery" data-menu-link>gallery</a>
+      <a href="#shop" data-menu-link>shop</a>
+      <a href="#contribute" data-menu-link>contribute</a>
+      <p class="drawer-meta">Sessions open by appointment only.</p>
+    </nav>
+
+    <main class="panels">
+      <section class="panel panel--text" data-panel data-index="1" id="gallery">
+        <p class="panel-tag">chapter 00</p>
+        <div class="panel-copy">
+          <p>1 of 1 wearable art for</p>
+          <p>1 of 1 humans</p>
         </div>
+        <p class="panel-foot">press + to slow down</p>
       </section>
 
-      <section class="capsule" id="capsule">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Itinerary wardrobe</p>
-            <h2>Three looks, infinite itineraries.</h2>
-            <p>
-              Layered modular pieces that move from red-eye to residency. Each
-              textile is traced back to the field, loom, and dyebath.
-            </p>
-          </div>
-          <div class="filter-group" role="tablist" aria-label="Textile filter">
-            <button class="filter-pill is-active" data-filter="all">
-              All textiles
-            </button>
-            <button class="filter-pill" data-filter="linen">Linen</button>
-            <button class="filter-pill" data-filter="cashmere">Cashmere</button>
-            <button class="filter-pill" data-filter="denim">Denim</button>
-          </div>
-        </div>
-
-        <div class="product-grid">
-          <article
-            class="product-card"
-            data-collection="linen"
-            data-price="980"
-            data-name="Hand-bound linen wrap"
-          >
-            <div class="product-media">
-              <img src="assets/product-linen.svg" alt="Linen wrap illustration" />
-              <span class="product-chip">Limited 35</span>
-            </div>
-            <div class="product-meta">
-              <p class="eyebrow">Look 01</p>
-              <h3>Hand-bound linen wrap</h3>
-              <p>
-                Bisso di lino woven on century-old looms in Puglia with a
-                zero-dye bath to keep the raw ivory tone intact.
-              </p>
-            </div>
-            <div class="product-footer">
-              <p class="price">$980</p>
-              <button class="btn ghost" data-add-to-cart type="button">
-                Add to trunk
-              </button>
-            </div>
-          </article>
-
-          <article
-            class="product-card"
-            data-collection="cashmere"
-            data-price="1600"
-            data-name="Double-faced cashmere coat"
-          >
-            <div class="product-media">
-              <img
-                src="assets/product-cashmere.svg"
-                alt="Cashmere coat illustration"
-              />
-              <span class="product-chip">Made-to-order</span>
-            </div>
-            <div class="product-meta">
-              <p class="eyebrow">Look 02</p>
-              <h3>Double-faced cashmere coat</h3>
-              <p>
-                Featherweight camel cashmere, composed of two fused panels
-                invisibly ladder stitched for lifetime reversibility.
-              </p>
-            </div>
-            <div class="product-footer">
-              <p class="price">$1,600</p>
-              <button class="btn ghost" data-add-to-cart type="button">
-                Add to trunk
-              </button>
-            </div>
-          </article>
-
-          <article
-            class="product-card"
-            data-collection="denim"
-            data-price="640"
-            data-name="Selvedge night denim"
-          >
-            <div class="product-media">
-              <img src="assets/product-denim.svg" alt="Denim set illustration" />
-              <span class="product-chip">Studio wash</span>
-            </div>
-            <div class="product-meta">
-              <p class="eyebrow">Look 03</p>
-              <h3>Selvedge night denim</h3>
-              <p>
-                Japanese rope-dyed denim finished with onyx beeswax to resist
-                creasing across long-haul journeys.
-              </p>
-            </div>
-            <div class="product-footer">
-              <p class="price">$640</p>
-              <button class="btn ghost" data-add-to-cart type="button">
-                Add to trunk
-              </button>
-            </div>
-          </article>
-        </div>
-
-        <div class="trunk-pill">
-          <div>
-            <p class="eyebrow">Trunk preview</p>
-            <p>
-              <span data-cart-counter>0</span> looks saved ·
-              <span data-cart-total>$0</span>
-            </p>
-          </div>
-          <button class="btn primary" type="button">Schedule fitting</button>
-        </div>
+      <section class="panel panel--photo" data-panel data-index="2">
+        <figure>
+          <img src="assets/panel-atelier.svg" alt="hand stitching scene" loading="lazy" />
+          <figcaption>
+            what if i told you that everything you want already exists on this planet
+          </figcaption>
+        </figure>
       </section>
 
-      <section class="atelier" id="atelier">
-        <div class="atelier-card">
-          <p class="eyebrow">The atelier pace</p>
-          <h2>Made where the loom breathes.</h2>
-          <p>
-            Every garment carries a route card: Sardinian yarn farms, Apulian
-            dye baths, and Lisbon finishing studios. Production closes whenever
-            the atelier floors read “at capacity”.
-          </p>
-          <ul class="atelier-list">
-            <li>
-              <strong>04:32 h</strong>
-              <span>Average hand binding per wrap</span>
-            </li>
-            <li>
-              <strong>27</strong>
-              <span>Artisans across three continents</span>
-            </li>
-            <li>
-              <strong>92%</strong>
-              <span>Traceability on raw fibers</span>
-            </li>
-          </ul>
-        </div>
-        <div class="atelier-media">
-          <img src="assets/look-1.svg" alt="Lookbook collage" />
-          <img src="assets/look-2.svg" alt="Studio portrait" />
-          <img src="assets/look-3.svg" alt="Detail shot" />
-        </div>
+      <section class="panel panel--photo" data-panel data-index="3">
+        <figure>
+          <img src="assets/panel-procession.svg" alt="artist with denim tote" loading="lazy" />
+          <figcaption>
+            fast fashion is violence against the earth<br />against hands, against identity.
+          </figcaption>
+        </figure>
       </section>
 
-      <section class="lookbook" id="lookbook">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Lookbook roster</p>
-            <h2>Documented journeys.</h2>
-          </div>
-          <button class="btn ghost" type="button">Submit your itinerary</button>
+      <section class="panel panel--text" data-panel data-index="4" id="shop">
+        <p class="panel-tag">chapter 04</p>
+        <div class="panel-copy">
+          <p>welcome to the slowest movement on earth.</p>
+          <p>we're not late, we're just right on time.</p>
         </div>
-        <div class="lookbook-grid">
-          <article class="lookbook-card">
-            <div class="badge">Lisbon · 07:15</div>
-            <h3>Flight to residency</h3>
-            <p>Wrap layered under a suede bomber, still crease-free after 11h.</p>
-          </article>
-          <article class="lookbook-card">
-            <div class="badge">Kyoto · 22:40</div>
-            <h3>Monastic supper</h3>
-            <p>Cashmere coat reversed to reveal ochre interior under lanterns.</p>
-          </article>
-          <article class="lookbook-card">
-            <div class="badge">Marfa · 16:05</div>
-            <h3>Desert gallery hop</h3>
-            <p>Night denim collects the gypsum dust, not the creases.</p>
-          </article>
-        </div>
+        <a class="inline-link" href="https://www.figma.com/proto/8TX5P12MFtq2bAEFjwBgcB/slowest-fashion?node-id=6-2&starting-point-node-id=1%3A2&t=oGSf5S9kKJ04EMhz-1" target="_blank" rel="noreferrer">
+          view the figma proof
+        </a>
       </section>
 
-      <section class="journal" id="journal">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Studio journal</p>
-            <h2>Release cadence.</h2>
-          </div>
-          <p>
-            Each dispatch shares lab notes, muslin musings, and why the drop is
-            intentionally late.
-          </p>
+      <section class="panel panel--cta" data-panel data-index="5" id="contribute">
+        <p class="panel-tag">chapter 05</p>
+        <div class="panel-copy">
+          <p>contribute a garment · repair a story.</p>
+          <p>request a slot → slow@atelier.com</p>
         </div>
-        <ol class="timeline">
-          <li class="timeline-item is-active">
-            <span class="timeline-date">Nov 16</span>
-            <div>
-              <h3>Slowest soundtracks</h3>
-              <p>Tapes curated with Kenyan ethnographers accompany each fitting.</p>
-            </div>
-          </li>
-          <li class="timeline-item">
-            <span class="timeline-date">Nov 28</span>
-            <div>
-              <h3>Debut fittings</h3>
-              <p>Acoustically treated SoHo salon opens for 32 private sessions.</p>
-            </div>
-          </li>
-          <li class="timeline-item">
-            <span class="timeline-date">Dec 08</span>
-            <div>
-              <h3>Final garment scan</h3>
-              <p>Laser maps measure wear to inform upkeep brushes and oils.</p>
-            </div>
-          </li>
-          <li class="timeline-item">
-            <span class="timeline-date">Dec 21</span>
-            <div>
-              <h3>Itinerary archive</h3>
-              <p>Owners submit route cards; the slow map updates in real time.</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <section class="cta" id="contact">
-        <div>
-          <p class="eyebrow">Listening list</p>
-          <h2>Reserve the final 30 capsules.</h2>
-          <p>
-            Concierge outreach within 24 hours. You’ll receive the atelier dossier
-            and PNG pack pulled from the Figma boards for approvals.
-          </p>
-        </div>
-        <form class="cta-form">
-          <label>
-            Email
-            <input type="email" placeholder="slow@atelier.com" required />
-          </label>
-          <label>
-            Desired textile
-            <select required>
-              <option value="">Select</option>
-              <option value="linen">Bisso Linen</option>
-              <option value="cashmere">Travertine Cashmere</option>
-              <option value="denim">Night Denim</option>
-            </select>
-          </label>
-          <button class="btn primary" type="submit">Join the waitlist</button>
-        </form>
+        <button class="ghost-btn" type="button">submit portfolio</button>
       </section>
     </main>
 
+    <aside class="progress">
+      <span class="progress-label">chapter</span>
+      <span class="progress-current" data-progress>01</span>
+      <span class="progress-total">/05</span>
+    </aside>
+
     <footer class="site-footer">
-      <p>© 2025 Slowest Fashion · FW Capsule inspired by
-        <a href="https://www.figma.com/proto/8TX5P12MFtq2bAEFjwBgcB/slowest-fashion?node-id=1-2&starting-point-node-id=1%3A2&t=oGSf5S9kKJ04EMhz-1" target="_blank" rel="noreferrer">Figma reference</a>
-      </p>
-      <div>
-        <a href="#hero">Instagram</a>
-        <a href="#hero">Archive</a>
-        <a href="#contact">Contact</a>
-      </div>
+      <p>© 2025 slowest fashion · inspired by the provided Figma reference.</p>
+      <p>assets placeholder — swap with PNG pack once accessible.</p>
     </footer>
 
     <script src="app.js" type="module"></script>

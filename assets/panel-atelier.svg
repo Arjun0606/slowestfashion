@@ -1,0 +1,18 @@
+<svg width="1440" height="960" viewBox="0 0 1440 960" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="atelierSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fcefee"/>
+      <stop offset="100%" stop-color="#d7c3c6"/>
+    </linearGradient>
+    <linearGradient id="atelierFig" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#402a2b"/>
+      <stop offset="100%" stop-color="#1b1111"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="960" fill="url(#atelierSky)"/>
+  <ellipse cx="1080" cy="780" rx="280" ry="80" fill="#1f1110" opacity="0.45"/>
+  <circle cx="520" cy="420" r="260" fill="#f7e5e6"/>
+  <path d="M340 680 C380 520 520 420 700 420 C890 420 1000 540 1040 720" fill="#e1d0d1"/>
+  <path d="M610 300 C580 420 640 520 640 640 L840 680 C840 520 880 420 860 300 Z" fill="url(#atelierFig)"/>
+  <path d="M520 320 C560 260 660 220 720 240 C780 260 820 320 820 360 C760 360 680 360 520 320 Z" fill="#fdf1f4" opacity="0.8"/>
+</svg>

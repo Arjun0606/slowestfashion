@@ -1,0 +1,23 @@
+<svg width="1440" height="960" viewBox="0 0 1440 960" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="desert" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8efd9"/>
+      <stop offset="100%" stop-color="#d1b08a"/>
+    </linearGradient>
+    <linearGradient id="figure" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2f1f16"/>
+      <stop offset="100%" stop-color="#0b0604"/>
+    </linearGradient>
+    <linearGradient id="tote" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a3d59"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="960" fill="url(#desert)"/>
+  <path d="M0 780 C320 720 640 720 960 780 C1180 820 1320 820 1440 780 V960 H0 Z" fill="#caa47b"/>
+  <path d="M760 360 C700 540 740 660 720 800 L940 800 C900 640 940 520 900 360 Z" fill="url(#figure)"/>
+  <rect x="840" y="540" width="180" height="220" rx="40" fill="url(#tote)"/>
+  <circle cx="930" cy="640" r="60" fill="#3f567a" opacity="0.7"/>
+  <path d="M360 600 Q500 520 540 640 T700 700" stroke="#a4754f" stroke-width="40" stroke-linecap="round" fill="none"/>
+  <circle cx="390" cy="640" r="70" fill="#7c5c3c" opacity="0.5"/>
+</svg>
