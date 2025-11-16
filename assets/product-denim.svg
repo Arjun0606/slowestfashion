@@ -1,0 +1,14 @@
+<svg width="420" height="520" viewBox="0 0 420 520" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="denim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#476074"/>
+      <stop offset="100%" stop-color="#1c2730"/>
+    </linearGradient>
+  </defs>
+  <rect width="420" height="520" rx="48" fill="#f1f4f9"/>
+  <rect x="80" y="40" width="260" height="440" rx="60" fill="url(#denim)"/>
+  <rect x="110" y="80" width="200" height="200" rx="32" fill="#fefefe" opacity="0.15"/>
+  <rect x="120" y="320" width="180" height="80" rx="40" fill="#fefefe" opacity="0.3"/>
+  <circle cx="255" cy="130" r="20" fill="#d9b48f"/>
+  <circle cx="165" cy="130" r="20" fill="#d9b48f"/>
+</svg>

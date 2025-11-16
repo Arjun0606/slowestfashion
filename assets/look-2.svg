@@ -1,0 +1,12 @@
+<svg width="520" height="680" viewBox="0 0 520 680" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lookEarth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8eee2"/>
+      <stop offset="100%" stop-color="#cfb197"/>
+    </linearGradient>
+  </defs>
+  <rect width="520" height="680" rx="60" fill="#1e1b18"/>
+  <rect x="80" y="80" width="360" height="520" rx="180" fill="url(#lookEarth)"/>
+  <circle cx="260" cy="200" r="80" fill="#fefefe" opacity="0.5"/>
+  <rect x="205" y="320" width="110" height="220" rx="55" fill="#fefefe" opacity="0.2"/>
+</svg>
