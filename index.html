@@ -1,101 +1,280 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Slowest Fashion · A one-of-one wearable art experiment inspired by the Figma reference."
-    />
-    <title>slowest fashion</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="grain"></div>
-    <header class="site-header" data-header>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-drawer" data-menu-toggle>
-        <span class="sr-only">Toggle menu</span>
-        <span class="plus-line plus-line--h"></span>
-        <span class="plus-line plus-line--v"></span>
-      </button>
-      <p class="wordmark">slowest fashion</p>
-      <div class="edition-pill">vol. 01 · nov 2025</div>
-    </header>
 
-    <nav class="menu-drawer" id="menu-drawer" data-drawer>
-      <p class="drawer-label">navigation</p>
-      <a href="#gallery" data-menu-link>gallery</a>
-      <a href="#shop" data-menu-link>shop</a>
-      <a href="#contribute" data-menu-link>contribute</a>
-      <p class="drawer-meta">Sessions open by appointment only.</p>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Slowest Fashion - Sustainable, timeless fashion pieces that transcend trends">
+    <title>Slowest Fashion</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">SLOWEST FASHION</div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#collection" class="nav-link">Collections</a></li>
+                <li><a href="#about" class="nav-link">About Us</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="nav-bag" aria-label="Shopping bag">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+            </button>
+        </div>
     </nav>
 
-    <main class="panels">
-      <section class="panel panel--text" data-panel data-index="1" id="gallery">
-        <p class="panel-tag">chapter 00</p>
-        <div class="panel-copy">
-          <p>1 of 1 wearable art for</p>
-          <p>1 of 1 humans</p>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-line">Sustainable</span>
+                    <span class="title-line">Fashion</span>
+                </h1>
+                <p class="hero-subtitle">Timeless pieces that transcend trends</p>
+                <a href="#collection" class="btn-primary">Explore Collection</a>
+            </div>
         </div>
-        <p class="panel-foot">press + to slow down</p>
-      </section>
-
-      <section class="panel panel--photo" data-panel data-index="2">
-        <figure>
-          <img src="assets/panel-atelier.svg" alt="hand stitching scene" loading="lazy" />
-          <figcaption>
-            what if i told you that everything you want already exists on this planet
-          </figcaption>
-        </figure>
-      </section>
-
-      <section class="panel panel--photo" data-panel data-index="3">
-        <figure>
-          <img src="assets/panel-procession.svg" alt="artist with denim tote" loading="lazy" />
-          <figcaption>
-            fast fashion is violence against the earth<br />against hands, against identity.
-          </figcaption>
-        </figure>
-      </section>
-
-      <section class="panel panel--text" data-panel data-index="4" id="shop">
-        <p class="panel-tag">chapter 04</p>
-        <div class="panel-copy">
-          <p>welcome to the slowest movement on earth.</p>
-          <p>we're not late, we're just right on time.</p>
+        <div class="hero-image">
+            <img src="assets/cover image.jpeg" alt="Slowest Fashion Collection" loading="lazy">
         </div>
-        <a class="inline-link" href="https://www.figma.com/proto/8TX5P12MFtq2bAEFjwBgcB/slowest-fashion?node-id=6-2&starting-point-node-id=1%3A2&t=oGSf5S9kKJ04EMhz-1" target="_blank" rel="noreferrer">
-          view the figma proof
-        </a>
-      </section>
+    </section>
 
-      <section class="panel panel--cta" data-panel data-index="5" id="contribute">
-        <p class="panel-tag">chapter 05</p>
-        <div class="panel-copy">
-          <p>contribute a garment · repair a story.</p>
-          <p>request a slot → slow@atelier.com</p>
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="assets/IMG_9529.jpeg" alt="Sustainable Fashion" loading="lazy">
+                </div>
+                <div class="about-content">
+                    <span class="section-label">Our Story</span>
+                    <h2 class="section-title">Redefining Fashion</h2>
+                    <p class="about-text">
+                        We believe in creating pieces that transcend seasonal trends.
+                        Our commitment to sustainable practices and timeless design
+                        ensures that every garment is crafted to last, both in quality and style.
+                    </p>
+                    <p class="about-text">
+                        Each piece is thoughtfully created with respect for our planet
+                        and the artisans who bring our vision to life.
+                    </p>
+                </div>
+            </div>
         </div>
-        <button class="ghost-btn" type="button">submit portfolio</button>
-      </section>
-    </main>
+    </section>
 
-    <aside class="progress">
-      <span class="progress-label">chapter</span>
-      <span class="progress-current" data-progress>01</span>
-      <span class="progress-total">/05</span>
-    </aside>
+    <!-- Collection Grid -->
+    <section class="collection" id="collection">
+        <div class="container">
+            <div class="collection-header">
+                <span class="section-label">Latest</span>
+                <h2 class="section-title">Curated Collection</h2>
+            </div>
 
-    <footer class="site-footer">
-      <p>© 2025 slowest fashion · inspired by the provided Figma reference.</p>
-      <p>assets placeholder — swap with PNG pack once accessible.</p>
+            <div class="collection-grid">
+                <div class="collection-item">
+                    <div class="collection-image">
+                        <img src="assets/IMG_9608.jpeg" alt="Collection Item 1" loading="lazy">
+                        <div class="collection-overlay">
+                            <button class="btn-secondary">View Details</button>
+                        </div>
+                    </div>
+                    <div class="collection-info">
+                        <h3 class="collection-name">Linen Essential</h3>
+                        <p class="collection-price">From $120</p>
+                    </div>
+                </div>
+
+                <div class="collection-item">
+                    <div class="collection-image">
+                        <img src="assets/gallery 4.jpeg" alt="Collection Item 2" loading="lazy">
+                        <div class="collection-overlay">
+                            <button class="btn-secondary">View Details</button>
+                        </div>
+                    </div>
+                    <div class="collection-info">
+                        <h3 class="collection-name">Sustainable Basics</h3>
+                        <p class="collection-price">From $95</p>
+                    </div>
+                </div>
+
+                <div class="collection-item">
+                    <div class="collection-image">
+                        <img src="assets/3FC6112F-1DF6-4EB7-A476-9BD6DFFE4BDC.jpeg" alt="Collection Item 3"
+                            loading="lazy">
+                        <div class="collection-overlay">
+                            <button class="btn-secondary">View Details</button>
+                        </div>
+                    </div>
+                    <div class="collection-info">
+                        <h3 class="collection-name">Timeless Elegance</h3>
+                        <p class="collection-price">From $145</p>
+                    </div>
+                </div>
+
+                <div class="collection-item">
+                    <div class="collection-image">
+                        <img src="assets/44F23DA1-0983-4040-AEA8-60EE8D5AF07D.jpeg" alt="Collection Item 4"
+                            loading="lazy">
+                        <div class="collection-overlay">
+                            <button class="btn-secondary">View Details</button>
+                        </div>
+                    </div>
+                    <div class="collection-info">
+                        <h3 class="collection-name">Classic Comfort</h3>
+                        <p class="collection-price">From $110</p>
+                    </div>
+                </div>
+
+                <div class="collection-item">
+                    <div class="collection-image">
+                        <img src="assets/70CF9C60-DDAC-4556-A961-ABBBA5F5B448.jpeg" alt="Collection Item 5"
+                            loading="lazy">
+                        <div class="collection-overlay">
+                            <button class="btn-secondary">View Details</button>
+                        </div>
+                    </div>
+                    <div class="collection-info">
+                        <h3 class="collection-name">Modern Minimalism</h3>
+                        <p class="collection-price">From $135</p>
+                    </div>
+                </div>
+
+                <div class="collection-item">
+                    <div class="collection-image">
+                        <img src="assets/F647B27B-FE60-4584-A4C1-FCE129319775.jpeg" alt="Collection Item 6"
+                            loading="lazy">
+                        <div class="collection-overlay">
+                            <button class="btn-secondary">View Details</button>
+                        </div>
+                    </div>
+                    <div class="collection-info">
+                        <h3 class="collection-name">Refined Simplicity</h3>
+                        <p class="collection-price">From $125</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="philosophy" id="philosophy">
+        <div class="container">
+            <div class="philosophy-content">
+                <span class="section-label">Philosophy</span>
+                <h2 class="section-title">Slow Fashion Movement</h2>
+                <div class="philosophy-grid">
+                    <div class="philosophy-item">
+                        <h3>Sustainable</h3>
+                        <p>Ethically sourced materials that respect our planet and its resources.</p>
+                    </div>
+                    <div class="philosophy-item">
+                        <h3>Timeless</h3>
+                        <p>Designs that transcend trends, meant to be cherished for years.</p>
+                    </div>
+                    <div class="philosophy-item">
+                        <h3>Quality</h3>
+                        <p>Meticulous craftsmanship ensuring every piece is made to last.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="assets/IMG-20220412-WA0054 (1).jpg" alt="Gallery Image 1" loading="lazy">
+            </div>
+            <div class="gallery-item">
+                <img src="assets/IMG-20220412-WA0126 (1).jpg" alt="Gallery Image 2" loading="lazy">
+            </div>
+            <div class="gallery-item">
+                <img src="assets/3b6b5a98-5ed1-47ee-b891-9649476b4526.jpg" alt="Gallery Image 3" loading="lazy">
+            </div>
+            <div class="gallery-item">
+                <img src="assets/website cover 2.jpg" alt="Gallery Image 4" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="section-title">Join Our Journey</h2>
+                <p class="contact-text">Be part of the slow fashion movement. Stay updated with our latest collections
+                    and sustainable fashion insights.</p>
+                <form class="contact-form" id="contactForm">
+                    <input type="email" placeholder="Your email address" required class="form-input" id="emailInput">
+                    <button type="submit" class="btn-primary">Subscribe</button>
+                </form>
+                <div class="form-success" id="formSuccess">
+                    ✓ Thank you for subscribing! We'll keep you updated on our latest collections.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 class="footer-title">SLOWEST FASHION</h4>
+                    <p class="footer-text">Timeless elegance, sustainable choices.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-subtitle">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#collection">Collection</a></li>
+                        <li><a href="#philosophy">Philosophy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-subtitle">Connect</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Pinterest</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-subtitle">Newsletter</h4>
+                    <p class="footer-text">Subscribe for updates</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Slowest Fashion. All rights reserved.</p>
+            </div>
+        </div>
     </footer>
 
-    <script src="app.js" type="module"></script>
-  </body>
+    <script src="app.js"></script>
+</body>
+
 </html>
