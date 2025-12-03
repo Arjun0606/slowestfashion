@@ -759,6 +759,11 @@ h6 {
         line-height: 1.1;
     }
 
+    .hero-image img {
+        object-fit: cover;
+        object-position: center top;
+    }
+
     .hero-subtitle {
         font-size: 1rem;
     }
