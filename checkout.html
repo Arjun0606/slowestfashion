@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Checkout - Slowest Fashion">
+    <title>Checkout - Slowest Fashion</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">SLOWEST FASHION</a>
+        </div>
+    </nav>
+
+    <!-- Checkout Section -->
+    <section class="auth-section" style="min-height: 100vh;">
+        <div class="auth-container" style="max-width: 800px;">
+            <div class="auth-card">
+                <h1 class="auth-title">Checkout</h1>
+                <p class="auth-subtitle">Complete your order</p>
+
+                <form class="auth-form" id="checkoutForm">
+                    <h3 style="margin-bottom: var(--spacing-md);">Shipping Information</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address *</label>
+                        <input type="text" id="address" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City *</label>
+                            <input type="text" id="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State *</label>
+                            <input type="text" id="state" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pincode">PIN Code *</label>
+                            <input type="text" id="pincode" required pattern="[0-9]{6}">
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country *</label>
+                            <input type="text" id="country" value="India" required>
+                        </div>
+                    </div>
+
+                    <h3 style="margin: var(--spacing-lg) 0 var(--spacing-md);">Payment Method</h3>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="radio" name="payment" value="cod" checked>
+                            <span>Cash on Delivery</span>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="radio" name="payment" value="online">
+                            <span>Online Payment (Coming Soon)</span>
+                        </label>
+                    </div>
+
+                    <h3 style="margin: var(--spacing-lg) 0 var(--spacing-md);">Order Summary</h3>
+
+                    <div id="orderItems" style="margin-bottom: var(--spacing-md);"></div>
+
+                    <div
+                        style="border-top: 2px solid #eee; padding-top: var(--spacing-md); margin-top: var(--spacing-md);">
+                        <div
+                            style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 600;">
+                            <span>Total</span>
+                            <span id="orderTotal">₹0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-full" style="margin-top: var(--spacing-lg);">
+                        Place Order
+                    </button>
+                </form>
+
+                <div class="error-message" id="errorMessage"></div>
+                <div class="success-message" id="successMessage"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+
+        // Display order summary
+        function displayOrderSummary() {
+            const orderItems = document.getElementById('orderItems');
+            const orderTotal = document.getElementById('orderTotal');
+
+            if (cart.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            orderItems.innerHTML = cart.map(item => `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid #eee;">
+                    <span>${item.name} × ${item.quantity}</span>
+                    <span>₹${(item.price * item.quantity).toFixed(2)}</span>
+                </div>
+            `).join('');
+
+            orderTotal.textContent = `₹${getCartTotal().toFixed(2)}`;
+        }
+
+        // Handle checkout
+        document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const errorMsg = document.getElementById('errorMessage');
+            const successMsg = document.getElementById('successMessage');
+
+            // Get form data
+            const shippingAddress = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                state: document.getElementById('state').value,
+                pincode: document.getElementById('pincode').value,
+                country: document.getElementById('country').value,
+            };
+
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+
+            // Prepare order data
+            const orderData = {
+                items: cart.map(item => ({
+                    productId: item.id,
+                    name: item.name,
+                    price: item.price,
+                    quantity: item.quantity,
+                    size: item.size,
+                    color: item.color,
+                })),
+                total: getCartTotal(),
+                shippingAddress,
+                paymentMethod,
+            };
+
+            try {
+                showMessage(successMsg, 'Processing your order...', 'success');
+                hideMessage(errorMsg);
+
+                // Check if user is logged in
+                const user = getCurrentUser();
+                let token = null;
+
+                if (user) {
+                    token = await getUserToken();
+                }
+
+                const headers = {
+                    'Content-Type': 'application/json',
+                };
+
+                if (token) {
+                    headers['Authorization'] = `Bearer ${token}`;
+                }
+
+                const response = await fetch(`${API_URL}/orders`, {
+                    method: 'POST',
+                    headers,
+                    body: JSON.stringify(orderData),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to place order');
+                }
+
+                const result = await response.json();
+
+                // Clear cart
+                cart = [];
+                saveCart();
+
+                showMessage(successMsg, 'Order placed successfully! Redirecting...', 'success');
+
+                setTimeout(() => {
+                    window.location.href = `order-confirmation.html?orderId=${result.orderId}`;
+                }, 1500);
+
+            } catch (error) {
+                console.error('Checkout error:', error);
+                showMessage(errorMsg, 'Error placing order. Please try again.', 'error');
+                hideMessage(successMsg);
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initFirebase();
+            displayOrderSummary();
+        });
+    </script>
+</body>
+
+</html>

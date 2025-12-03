@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - Slowest Fashion</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">SLOWEST FASHION</a>
+        </div>
+    </nav>
+
+    <!-- Confirmation Section -->
+    <section class="auth-section" style="min-height: 80vh;">
+        <div class="auth-container">
+            <div class="auth-card" style="text-align: center;">
+                <div style="font-size: 4rem; color: var(--color-accent); margin-bottom: var(--spacing-md);">✓</div>
+                <h1 class="auth-title">Order Confirmed!</h1>
+                <p class="auth-subtitle">Thank you for your purchase</p>
+
+                <div
+                    style="background: var(--color-beige); padding: var(--spacing-md); border-radius: 8px; margin: var(--spacing-lg) 0;">
+                    <p style="font-size: 0.9rem; color: var(--color-text-light); margin-bottom: 0.5rem;">Order ID</p>
+                    <p style="font-size: 1.2rem; font-weight: 600;" id="orderId">Loading...</p>
+                </div>
+
+                <p style="color: var(--color-text-light); margin-bottom: var(--spacing-lg);">
+                    We've received your order and will start processing it soon.
+                    You'll receive a confirmation email shortly.
+                </p>
+
+                <div style="display: flex; gap: var(--spacing-sm); justify-content: center; flex-wrap: wrap;">
+                    <a href="index.html" class="btn-primary">Continue Shopping</a>
+                    <a href="index.html#contact" class="btn-secondary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Get order ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('orderId');
+
+        if (orderId) {
+            document.getElementById('orderId').textContent = orderId;
+        } else {
+            document.getElementById('orderId').textContent = 'N/A';
+        }
+    </script>
+</body>
+
+</html>

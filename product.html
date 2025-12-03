@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Product Details - Slowest Fashion">
+    <title>Product - Slowest Fashion</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth.css">
+    <style>
+        .product-detail {
+            padding: var(--spacing-xl) 0;
+            padding-top: 120px;
+        }
+
+        .product-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        .product-images {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .product-main-image {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .product-thumbnails {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-sm);
+        }
+
+        .product-thumbnail {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition-base);
+        }
+
+        .product-thumbnail:hover,
+        .product-thumbnail.active {
+            border-color: var(--color-accent);
+        }
+
+        .product-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .product-price {
+            font-size: 2rem;
+            color: var(--color-accent);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .product-description {
+            line-height: 1.8;
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .product-options {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .product-options h3 {
+            font-size: 1rem;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 500;
+        }
+
+        .option-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .option-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: var(--transition-base);
+        }
+
+        .option-btn:hover,
+        .option-btn.selected {
+            border-color: var(--color-accent);
+            background: var(--color-accent);
+            color: white;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .quantity-selector button {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 1.2rem;
+        }
+
+        .quantity-selector span {
+            font-size: 1.2rem;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">SLOWEST FASHION</a>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="login.html" class="btn-secondary" style="padding: 0.5rem 1.5rem; font-size: 0.85rem;">Login</a>
+                <a href="cart.html" class="nav-bag" aria-label="Shopping bag" style="position: relative;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span id="cartBadge"
+                        style="position: absolute; top: -8px; right: -8px; background: var(--color-accent); color: white; border-radius: 50%; width: 20px; height: 20px; display: none; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 600;">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Detail -->
+    <section class="product-detail">
+        <div class="product-container">
+            <div class="product-images">
+                <img id="mainImage" src="" alt="Product" class="product-main-image">
+                <div class="product-thumbnails" id="thumbnails"></div>
+            </div>
+
+            <div class="product-info">
+                <h1 id="productName">Loading...</h1>
+                <p class="product-price" id="productPrice">₹0</p>
+                <p class="product-description" id="productDescription"></p>
+
+                <div class="product-options" id="sizeOptions" style="display: none;">
+                    <h3>Select Size</h3>
+                    <div class="option-buttons" id="sizeButtons"></div>
+                </div>
+
+                <div class="product-options" id="colorOptions" style="display: none;">
+                    <h3>Select Color</h3>
+                    <div class="option-buttons" id="colorButtons"></div>
+                </div>
+
+                <div class="quantity-selector">
+                    <h3>Quantity:</h3>
+                    <button onclick="updateProductQuantity(-1)">-</button>
+                    <span id="quantity">1</span>
+                    <button onclick="updateProductQuantity(1)">+</button>
+                </div>
+
+                <button class="btn-primary" onclick="addProductToCart()" style="width: 100%; justify-content: center;">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script src="cart.js"></script>
+    <script>
+        let currentProduct = null;
+        let selectedSize = null;
+        let selectedColor = null;
+        let quantity = 1;
+
+        // Get product ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+
+        // Load product details
+        async function loadProductDetails() {
+            if (!productId) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            currentProduct = await loadProduct(productId);
+            if (!currentProduct) {
+                alert('Product not found');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Update page
+            document.getElementById('productName').textContent = currentProduct.name;
+            document.getElementById('productPrice').textContent = `₹${currentProduct.price}`;
+            document.getElementById('productDescription').textContent = currentProduct.description;
+
+            // Set main image
+            const mainImage = document.getElementById('mainImage');
+            mainImage.src = currentProduct.images[0];
+
+            // Add thumbnails
+            const thumbnails = document.getElementById('thumbnails');
+            thumbnails.innerHTML = currentProduct.images.map((img, index) => `
+                <img src="${img}" class="product-thumbnail ${index === 0 ? 'active' : ''}" 
+                     onclick="changeMainImage('${img}', ${index})">
+            `).join('');
+
+            // Add size options
+            if (currentProduct.sizes && currentProduct.sizes.length > 0) {
+                document.getElementById('sizeOptions').style.display = 'block';
+                document.getElementById('sizeButtons').innerHTML = currentProduct.sizes.map(size => `
+                    <button class="option-btn" onclick="selectSize('${size}')">${size}</button>
+                `).join('');
+                selectedSize = currentProduct.sizes[0];
+            }
+
+            // Add color options
+            if (currentProduct.colors && currentProduct.colors.length > 0) {
+                document.getElementById('colorOptions').style.display = 'block';
+                document.getElementById('colorButtons').innerHTML = currentProduct.colors.map(color => `
+                    <button class="option-btn" onclick="selectColor('${color}')">${color}</button>
+                `).join('');
+                selectedColor = currentProduct.colors[0];
+            }
+        }
+
+        function changeMainImage(src, index) {
+            document.getElementById('mainImage').src = src;
+            document.querySelectorAll('.product-thumbnail').forEach((thumb, i) => {
+                thumb.classList.toggle('active', i === index);
+            });
+        }
+
+        function selectSize(size) {
+            selectedSize = size;
+            document.querySelectorAll('#sizeButtons .option-btn').forEach(btn => {
+                btn.classList.toggle('selected', btn.textContent === size);
+            });
+        }
+
+        function selectColor(color) {
+            selectedColor = color;
+            document.querySelectorAll('#colorButtons .option-btn').forEach(btn => {
+                btn.classList.toggle('selected', btn.textContent === color);
+            });
+        }
+
+        function updateProductQuantity(change) {
+            quantity = Math.max(1, quantity + change);
+            document.getElementById('quantity').textContent = quantity;
+        }
+
+        function addProductToCart() {
+            if (!currentProduct) return;
+            addToCart(currentProduct, quantity, selectedSize, selectedColor);
+            quantity = 1;
+            document.getElementById('quantity').textContent = '1';
+        }
+
+        // Load product on page load
+        loadProductDetails();
+    </script>
+</body>
+
+</html>
